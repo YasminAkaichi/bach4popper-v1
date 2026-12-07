@@ -79,7 +79,7 @@ for size in range(1, settings.max_literals + 1):
         rules = build_rules(settings, stats, constrainer, tester, program, before, min_clause, outcome)
         rules = ground_rules(stats, grounder, solver.max_clauses, solver.max_vars, rules)
         solver.add_ground_clauses(rules)
-hyp = [Clause.to_code(Clause.to_ordered(c)) + "." for c in best[1]] if best else []
+hyp = [Clause.to_code(Clause.to_ordered(c)).replace(":-", " :- ") + "." for c in best[1]] if best else []
 print(json.dumps({"status": status, "hypotheses_tested": n, "hypothesis": hyp,
                   "wall": time.perf_counter() - t0, "cpu": time.process_time() - c0}))
 '''
@@ -169,6 +169,23 @@ def federated_run(name, nb_clients, timeout, eval_timeout, run_dir):
 #  Main
 # ----------------------------------------------------------------------
 
+def print_run(row, fed, central):
+    print(f"  Bach4Popper ({row['clients']} clients): {row['fed_status']}, "
+          f"{row['fed_hypotheses']} hypotheses tested, "
+          f"accuracy {row['accuracy_full']:.2f}, recall {row['recall_full']:.2f} on the full dataset")
+    print("  learned rule(s):")
+    for c in fed["hypothesis"] or ["(none)"]:
+        print(f"      {c}")
+    if central:
+        print(f"  Centralized Popper: {central['status']}, {central['hypotheses_tested']} hypotheses tested")
+        print("  learned rule(s):")
+        for c in central["hypothesis"] or ["(none)"]:
+            print(f"      {c}")
+        print(f"  same hypothesis: {'yes' if row['same_hypothesis'] else 'NO'}, "
+              f"same search: {'yes' if row['same_search'] else 'NO'}")
+    print(flush=True)
+
+
 def check_dataset(name, nb_clients):
     missing = [d for d in [name] + [f"{name}_part{k}" for k in range(1, nb_clients + 1)]
                if not os.path.isdir(os.path.join(HERE, "datasets", d))]
@@ -236,7 +253,7 @@ def main():
             with open(os.path.join(run_dir, "result.json"), "w") as f:
                 json.dump({"row": row, "federated": fed, "central": central, "evaluation": ev}, f, indent=2)
             rows.append(row)
-            print(json.dumps({k: v for k, v in row.items() if "hypothesis" not in k}), flush=True)
+            print_run(row, fed, central)
 
     keys = sorted({k for r in rows for k in r}, key=lambda k: list(rows[0]).index(k) if k in rows[0] else 99)
     with open(os.path.join(out_dir, "summary.csv"), "w", newline="") as f:
@@ -256,6 +273,10 @@ def main():
                   f"{same('same_search')} | {m('fed_wall_central')} | {m('fed_wall_federated')} | "
                   f"{m('fed_wall_total')} | {m('fed_cpu_central')} | {m('fed_cpu_federated')} | "
                   f"{m('fed_cpu_total')} |")
+    md += ["", "Learned rules (Bach4Popper, last run of each dataset):", ""]
+    for name in names:
+        last = [r for r in rows if r["dataset"] == name][-1]
+        md.append(f"- **{name}**: `{last['fed_hypothesis'] or '(none)'}`")
     with open(os.path.join(out_dir, "summary.md"), "w") as f:
         f.write("\n".join(md) + "\n")
     print("\n" + "\n".join(md))

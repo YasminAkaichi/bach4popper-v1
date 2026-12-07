@@ -48,17 +48,35 @@ docker run --rm bach4popper python3 run_experiment.py --all
 ```
 
 For each dataset (Trains, Zendo), this runs centralized Popper, then
-Bach4Popper with a store, a server and 3 clients, and compares them. The end of
-the output is a table like this one (times vary from one machine to another):
+Bach4Popper with a store, a server and 3 clients, and compares them. For each
+dataset you see the rule learned by both systems:
+
+```
+=== zendo1, run 1/1, 3 clients
+  Bach4Popper (3 clients): solution, 194 hypotheses tested, accuracy 1.00, recall 1.00 on the full dataset
+  learned rule(s):
+      zendo(A) :- piece(A,D),size(D,B),small(B),contact(D,C),red(C).
+  Centralized Popper: solution, 194 hypotheses tested
+  learned rule(s):
+      zendo(A) :- piece(A,D),size(D,B),small(B),contact(D,C),red(C).
+  same hypothesis: yes, same search: yes
+```
+
+The output ends with a summary table (times vary from one machine to another):
 
 ```
 | Dataset | Runs | Status   | Acc. (full) | Recall (full) | Same hyp. as Popper | Same search | ...
 | trains  | 1    | solution | 1.0000      | 1.0000        | 1/1                 | 1/1         | ...
 | zendo1  | 1    | solution | 1.0000      | 1.0000        | 1/1                 | 1/1         | ...
+
+Learned rules (Bach4Popper, last run of each dataset):
+- trains: f(A) :- has_car(A,B),three_wheels(B),has_car(A,C),roof_closed(C),long(C).
+- zendo1: zendo(A) :- piece(A,D),size(D,B),small(B),contact(D,C),red(C).
 ```
 
 **What to check:** `Status` is `solution`, accuracy and recall are `1.0000`,
-and both `Same hyp. as Popper` and `Same search` are `1/1`. This means that
+both `Same hyp. as Popper` and `Same search` are `1/1`, and the two learned
+rules are identical. This means that
 Bach4Popper learned exactly the same hypothesis as centralized Popper, after
 testing exactly the same sequence of hypotheses.
 
