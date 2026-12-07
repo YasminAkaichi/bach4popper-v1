@@ -1,0 +1,38 @@
+# One container per role: the Bach store, the learning server and three clients.
+# Each client only has its own partition mounted.
+#
+#   docker compose up --build --abort-on-container-exit --exit-code-from server
+#   DATASET=trains docker compose up --build --abort-on-container-exit --exit-code-from server
+services:
+  store:
+    build: .
+    image: bach4popper
+    command: python3 bbpopper.py --host 0.0.0.0 --port 8000
+
+  server:
+    image: bach4popper
+    depends_on: [store]
+    command: >
+      python3 srvpopper.py --host store --port 8000 --clients 3
+      --data /data/${DATASET:-zendo1} --metrics-out /results/server_metrics.json
+    volumes:
+      - ./datasets/${DATASET:-zendo1}/bias.pl:/data/${DATASET:-zendo1}/bias.pl:ro
+      - ./results/compose:/results
+
+  client1:
+    image: bach4popper
+    depends_on: [store]
+    command: python3 clipopper.py --id 1 --host store --port 8000 --data /data/local
+    volumes: ["./datasets/${DATASET:-zendo1}_part1:/data/local:ro"]
+
+  client2:
+    image: bach4popper
+    depends_on: [store]
+    command: python3 clipopper.py --id 2 --host store --port 8000 --data /data/local
+    volumes: ["./datasets/${DATASET:-zendo1}_part2:/data/local:ro"]
+
+  client3:
+    image: bach4popper
+    depends_on: [store]
+    command: python3 clipopper.py --id 3 --host store --port 8000 --data /data/local
+    volumes: ["./datasets/${DATASET:-zendo1}_part3:/data/local:ro"]

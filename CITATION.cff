@@ -1,0 +1,49 @@
+cff-version: 1.2.0
+message: "If you use Bach4Popper, please cite the paper below."
+title: "Bach4Popper"
+version: 1.1.0
+license: MIT
+repository-code: "https://github.com/YasminAkaichi/bach4popper-v1"
+authors:
+  - family-names: Akaichi
+    given-names: Yasmine
+    affiliation: University of Namur
+    orcid: "https://orcid.org/0009-0005-5078-1583"
+  - family-names: Barkallah
+    given-names: Manel
+    affiliation: University of Namur
+    orcid: "https://orcid.org/0000-0003-2608-5658"
+  - family-names: Jacquet
+    given-names: Jean-Marie
+    affiliation: University of Namur
+    orcid: "https://orcid.org/0000-0001-9531-0519"
+  - family-names: Linden
+    given-names: Isabelle
+    affiliation: University of Namur
+    orcid: "https://orcid.org/0000-0001-8034-1857"
+  - family-names: Vanhoof
+    given-names: Wim
+    affiliation: University of Namur
+    orcid: "https://orcid.org/0000-0003-3769-6294"
+keywords:
+  - inductive logic programming
+  - federated learning
+  - coordination languages
+  - Bach
+  - Popper
+preferred-citation:
+  type: conference-paper
+  title: "Bach4Popper: Towards Federated Inductive Logic Programming using Coordination"
+  authors:
+    - family-names: Akaichi
+      given-names: Yasmine
+    - family-names: Barkallah
+      given-names: Manel
+    - family-names: Jacquet
+      given-names: Jean-Marie
+    - family-names: Linden
+      given-names: Isabelle
+    - family-names: Vanhoof
+      given-names: Wim
+  year: 2026
+  # add the conference name and DOI of the published paper here
