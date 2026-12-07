@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "If you use Bach4Popper, please cite the paper below."
 title: "Bach4Popper"
 version: 1.1.0
+doi: 10.5281/zenodo.24941983
 license: MIT
 repository-code: "https://github.com/YasminAkaichi/bach4popper-v1"
 authors:
@@ -46,4 +47,8 @@ preferred-citation:
     - family-names: Vanhoof
       given-names: Wim
   year: 2026
-  # add the conference name and DOI of the published paper here
+  conference:
+    name: "COORDINATION 2026, International Conference on Coordination Models and Languages"
+  collection-title: "Lecture Notes in Computer Science"
+  publisher:
+    name: Springer

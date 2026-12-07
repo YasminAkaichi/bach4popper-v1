@@ -272,7 +272,34 @@ python3 run_experiment.py --dataset trains   # end-to-end: federated vs centrali
 
 ## Citation
 
-See [CITATION.cff](CITATION.cff).
+If you use Bach4Popper, please cite the conference paper and, if relevant,
+the exact software version:
+
+```bibtex
+@inproceedings{akaichi2026bach4popper,
+  author    = {Akaichi, Yasmine and Barkallah, Manel and Jacquet, Jean-Marie
+               and Linden, Isabelle and Vanhoof, Wim},
+  title     = {Bach4Popper: Towards Federated Inductive Logic Programming
+               using Coordination},
+  booktitle = {Coordination Models and Languages (COORDINATION 2026)},
+  series    = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year      = {2026}
+}
+
+@software{bach4popper_v1_1_0,
+  author    = {Akaichi, Yasmine and Barkallah, Manel and Jacquet, Jean-Marie
+               and Linden, Isabelle and Vanhoof, Wim},
+  title     = {Bach4Popper},
+  version   = {1.1.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24941983}
+}
+```
+
+The same information is in [CITATION.cff](CITATION.cff), which GitHub uses for
+its "Cite this repository" button.
 
 ## Licence
 
