@@ -154,8 +154,35 @@ docker run --rm -v "$PWD/results:/app/results" bach4popper \
 
 The summary is printed and written to `results/summary.md` and
 `results/summary.csv`; logs of every process are in `results/<dataset>/run_XX/`.
-IGGP-RPS is included as an example but is not part of the reported experiments
-(centralized Popper 1.1.0 alone takes about 10 minutes on it).
+IGGP-RPS is not part of the reported experiments: the bundled Popper 1.1.0 does
+not find a complete and consistent hypothesis for it within a few minutes. It is
+a good example of what happens when the time limit is reached (next section).
+
+### When the time limit is reached: IGGP-RPS
+
+When the search stops before finding a hypothesis that covers all positive and
+no negative examples (here, after `--timeout` seconds), Bach4Popper returns, as
+Popper does, the hypothesis with the best score (TP + TN) found so far. The
+clients receive it as the final hypothesis and stop.
+
+```bash
+docker run --rm bach4popper python3 run_experiment.py --dataset iggp-rps --no-central --timeout 120
+```
+
+Output on a laptop (Docker Desktop on macOS):
+
+```
+=== iggp-rps, run 1/1, 3 clients
+  Bach4Popper (3 clients): timeout, 4353 hypotheses tested, accuracy 0.92, recall 0.65 on the full dataset
+  learned rule(s):
+      next_score(A,B,C) :- my_true_score(A,B,D),my_succ(D,C),wins(A,B).
+      next_score(A,B,C) :- wins(A,D),my_true_score(A,B,C),different(D,B).
+```
+
+`Status` is `timeout`: the returned rules cover no negative example
+(accuracy 0.92) but only 65% of the positive ones. The number of hypotheses
+tested within the time limit depends on the machine; `--no-central` skips the
+centralized run, which would take as long again.
 
 **One container per role** (store, server and three clients, each client
 seeing only its own partition):
